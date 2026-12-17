@@ -1,0 +1,101 @@
+.solo {
+  margin:0; background:#080712 radial-gradient(ellipse at 77% 0,#201630,transparent 55%) no-repeat;
+  color:#fcf9ff; font:16px/1.5 system-ui,sans-serif; color-scheme:dark;
+}
+.solo .jump { position:absolute; top:-100px; }
+.solo .jump:focus { top:4px; background:#120c20; }
+.solo a { color:#ddcaff; text-underline-offset:4px; }
+.review-bar,.workshop { width:min(1144px,92%); margin-inline:auto; }
+.review-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+  padding-block:18px; border-bottom:1px solid #473952; font-size:.91rem; }
+.workshop { padding-block:clamp(26px,4vw,52px) 56px; color:#f9f8ff; font-variant-numeric:tabular-nums; }
+.workshop *, .workshop *::after { box-sizing:border-box; }
+.workshop [hidden] { display:none!important; }
+.workshop :is(h1,h2,p) { margin:0; }
+.workshop .work-kicker { color:#cdb7ff; font-weight:700; font-size:.77rem; line-height:1.5; letter-spacing:.105em; text-transform:uppercase; }
+.workshop h1 { font-size:clamp(2.15rem,4.6vw,3.8rem); letter-spacing:-.05em; line-height:1.06; margin:10px 0 14px; }
+.workshop h2 { font-size:clamp(1.27rem,2vw,1.5rem); letter-spacing:-.035em; line-height:1.16; }
+.workshop p { line-height:1.54; color:#d7d1e7; }
+.work-title,.work-line,.work-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.work-title { align-items:end; margin-bottom:26px; gap:12px 36px; }
+.work-title > div { flex:1 1 460px; max-width:720px; }
+.work-title p:last-child { max-width:66ch; font-size:1.04rem; }
+.work-link { font-weight:600; display:inline-flex; align-items:center; min-height:44px; }
+.work-layout { display:grid; grid-template-columns:minmax(320px, .88fr) minmax(0,1.58fr); gap:20px; align-items:start; }
+.work-panel { padding:clamp(18px,2vw,29px); border:1px solid #534562; border-radius:24px;
+  background:linear-gradient(142deg,#211a36e8,#0c0a15f5 74%); box-shadow:inset 0 1px #ffffff12,0 16px 60px #0002; }
+.workshop :is(input,button,select) { font:inherit; color:inherit; cursor:pointer; }
+.workshop :is(button,select) { min-height:44px; padding:8px 12px; font-size:.91rem; font-weight:600;
+ border-radius:11px; background:#19132a; border:1px solid #817595; }
+.workshop :focus-visible,.review-bar a:focus-visible { outline:3px solid #cbafff; outline-offset:3px; }
+.workshop :is(button,select):hover { border-color:white; }
+.workshop label { display:block; color:#e9e3f7; font-size:.96rem; font-weight:600; }
+.workshop .choose h2 { margin-bottom:1.3rem; }
+.workshop #minutes { color:#e4d7ff; font-size:1.1rem; font-weight:700; }
+.workshop #delay { width:100%; margin:2px 0 0; height:38px; accent-color:#c6adff; }
+.quick { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-bottom:1.2rem; }
+.quick button { padding:6px 1px; font-size:.85rem; }
+.quick [aria-pressed=true] { background:#e7dbff; color:#170e2d; }
+.workshop #rule { width:100%; margin-top:.42rem; }
+.comparison { display:grid; grid-template-columns:1fr 1fr; margin-top:22px; gap:12px 0;
+  padding-top:19px; border-top:1px solid #4b415c; }
+.comparison div { display:grid; align-content:space-between; color:#e2ddef; font-size:.9rem; }
+.comparison div + div { padding-left:16px; border-left:1px solid #504361; }
+.comparison span { font-weight:600; }
+.comparison strong { display:block; margin-top:.3rem; font-size:clamp(1.6rem,2.8vw,2.3rem); color:#ffce8a; letter-spacing:-.04em; line-height:1.16; }
+.comparison div+div strong { color:#83ead1; }
+.workshop #decision { grid-column:1/-1; background:#142629; color:#ccfff4; border:1px solid #325853;
+  border-radius:13px; padding:13px 15px; font-weight:520; font-size:.94rem; margin-top:.35rem; }
+.workshop .reset { background:transparent; border-color:transparent; color:#dccbff; padding-inline:0; margin:6px 0 -10px; }
+.workshop .reset:hover { text-decoration:underline; }
+#return-time,.workshop .work-note,.work-actions span { font-size:.86rem; color:#cfc8de; }
+#chart { margin-top:20px; }
+#chart svg { display:block; width:100%; font:600 18px system-ui,sans-serif; }
+.workshop .work-note { margin-top:12px; }
+.workshop table { border-collapse:collapse; width:100%; font-size:.94rem; text-align:right; color:#ebe6f6; }
+.workshop caption { text-align:left; margin:20px 0 9px; font-weight:650; color:#f6f2ff; }
+.workshop :is(th,td) { padding:8px 0; border-bottom:1px solid #3b344b; }
+.workshop th:first-child { text-align:left; }
+.workshop thead { color:#cbc4dc; font-size:.85rem; }
+.workshop th { font-weight:600; }
+.workshop td small { display:block; font-size:.8rem; color:#ffd091; font-weight:600; }
+.workshop .job-A { color:#d1b8ff; } .workshop .job-B { color:#7ee5d0; }
+.workshop .job-C { color:#92bcff; } .workshop .job-D { color:#ffd092; } .workshop .job-E { color:#ffacc8; }
+.work-actions { margin-top:18px; justify-content:start; }
+.workshop #download { background:#342153; }
+.workshop details,.review-end { padding:16px 0; margin-top:22px; border-top:1px solid #4a405b; }
+.workshop summary { font-weight:650; cursor:pointer; min-height:44px; padding-block:10px; }
+.workshop details p,.review-end p { margin:10px 0 14px; max-width:76ch; }
+.workshop details table { max-width:620px; }
+@media (max-width:830px) {
+  .work-layout { grid-template-columns:minmax(0,1fr); }
+  .workshop { max-width:645px; }
+  .work-title { margin-bottom:17px; }
+  .work-title .work-link { display:none; }
+  .work-panel { border-radius:18px; }
+  .workshop .choose h2 { margin-bottom:12px; }
+  .workshop .comparison { padding-top:12px; margin-top:14px; }
+  .quick { margin-bottom:14px; }
+}
+@media (max-width:520px) {
+  .workshop table { font-size:.84rem; }
+  .workshop thead,.workshop td small { font-size:.76rem; }
+  .workshop .work-kicker { font-size:.71rem; letter-spacing:.07em; }
+  .workshop .work-title p:last-child { font-size:.96rem; }
+  .workshop #chart svg { font-size:23px; }
+  .workshop #rule { font-size:1rem; }
+  .workshop .work-line { row-gap:5px; }
+  .workshop #minutes { font-size:1rem; }
+  .workshop td { padding-left:2px; }
+  .workshop details table { font-size:.8rem; }
+}
+@media (max-width:365px) {
+  .work-panel { padding:13px; }
+  .quick { gap:4px; }
+  .quick button { font-size:.79rem; }
+  .workshop .comparison span { font-size:.8rem; }
+  .workshop table,.workshop details table { font-size:.76rem; }
+  .workshop thead,.workshop td small { font-size:.7rem; }
+  .review-bar { font-size:.78rem; }
+  .comparison div + div { padding-left:8px; }
+}
