@@ -34,3 +34,13 @@ if (imageTags.some((tag) => !/alt="[^"]+"/.test(tag))) {
 }
 
 console.log(`Validated ${localReferences.length} local assets and ${requirements.length} evidence markers.`);
+
+
+const workshop = await readFile("workshop/index.html", "utf8");
+for (const file of ["board.js", "planner.js", "planner.css"]) {
+  if (!(await readFile("workshop/" + file, "utf8")).trim()) throw new Error("Empty file " + file);
+}
+if (!html.includes('href="workshop/"') || !workshop.includes('src="board.js"') ||
+    !workshop.includes('href="planner.css"') || !html.includes('/spaces/salman-chowdhury/policy-check')) {
+  throw new Error("Check the demo entry points.");
+}

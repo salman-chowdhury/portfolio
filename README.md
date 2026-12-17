@@ -1,16 +1,19 @@
 # Salman Chowdhury — Software, AI and Data Portfolio
 
-A lightweight GitHub Pages portfolio for graduate and junior software, testing, data, automation and application-support opportunities. It presents six public projects with source, test and result links.
+A lightweight GitHub Pages portfolio for graduate and junior software, testing, data, automation and application-support opportunities. It presents eight public projects with source, test and result links.
 
 **Live site:** https://salman-chowdhury.github.io/portfolio/
 
 ## Featured work
 
+- [Workshop planner](https://salman-chowdhury.github.io/portfolio/workshop/) — compare two queues after an outage, then download the operation times. The four static files in `workshop/` mirror the [tested scheduling lab](https://github.com/salman-chowdhury/job-shop-scheduling-feasibility-lab/tree/b494d12fefef3d7867444257c8e15b5091928658/showcase). Run its parity suite before refreshing these files. The preview is a screenshot of the fictional scenario.
+- [Policy Check](https://huggingface.co/spaces/salman-chowdhury/policy-check) — date-aware BM25 retrieval and refusal to promise unsupported delivery dates. The [self-contained source](https://huggingface.co/spaces/salman-chowdhury/policy-check/blob/main/index.html) includes nine browser checks.
+- [Weekly contractor report](demos/contractor-weekly-report) — trace rows from three synthetic exports into a checked workbook.
+
 - AI FAQ Chatbot — RAG and browser tests, with clearly scoped offline evaluation.
 - Council Request Workflow — typed workflow rules, regression tests and recovery.
 - Web to Sheets — Python integration, delivery retries and troubleshooting.
 - Asset Insights — SQL reporting and source-to-output reconciliation.
-- Job-Shop Scheduling Lab — scheduling constraints and operational trade-offs.
 - Time-Series Forecasting — chronological evaluation and baseline comparison.
 
 Power Apps evidence and the SaaS workspace prototype remain supporting links. Private-project summaries and the unmerged LLM evaluation toolkit are not headline projects.

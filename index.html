@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Salman Chowdhury: Australian citizen, UQ MIT candidate completing December 2026. Graduate and junior software, testing, AI, data and automation projects.">
+  <meta name="description" content="Salman Chowdhury: Software, data and automation projects in Python, SQL and JavaScript. Try an interactive workshop planner and inspect the tests.">
   <title>Salman Chowdhury | Software, AI and Data Portfolio</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
@@ -23,11 +23,11 @@
       <div class="hero-copy">
         <p class="eyebrow">Graduate and junior opportunities · South East Queensland</p>
         <h1>Salman Chowdhury</h1>
-        <p class="hero-role">Practical software, useful data, and tests that explain what works.</p>
-        <p class="lede">Australian citizen · UQ Master of Information Technology, expected December 2026 · Brisbane, Gold Coast and remote Australia.</p>
+        <p class="hero-role">I build tools that help teams plan work, check reports and make decisions.</p>
+        <p class="lede">Australian citizen · UQ Master of Information Technology, December 2026 · Brisbane, Gold Coast and remote Australia.</p>
         <div class="actions">
-          <a class="primary" href="#projects">Explore selected projects</a>
-          <a class="secondary" href="https://github.com/salman-chowdhury">GitHub profile</a>
+          <a class="primary" href="workshop/">Try the workshop planner</a>
+          <a class="secondary" href="#projects">Explore all projects</a>
         </div>
       </div>
       <div class="proof-list" aria-label="Engineering focus">
@@ -52,6 +52,35 @@
         <button data-filter="software" aria-pressed="false">Software</button>
       </div>
       <div class="project-grid">
+        <article class="project project-featured" data-category="software data">
+          <img src="workshop/preview.jpg" alt="The print shop comparison shows two orders ready on time in booking order and five if earlier pickups go first." width="1144" height="743" loading="lazy">
+          <div class="project-body">
+            <span class="tag">Interactive prototype · Operations</span>
+            <h3>Which orders will be late?</h3>
+            <p>A printer breaks down. Change the delay, compare two schedules and inspect which customers need a call. Export the steps behind both plans.</p>
+            <p class="measure">I checked the browser scheduler against my independent Python lab across 364 scenarios, comparing start and finish times for 5,460 operations on fictional orders.</p>
+            <div class="stack">Python / JavaScript / pytest / GitHub Actions</div>
+            <div class="project-links">
+              <a href="workshop/">Try the planner</a>
+              <a href="https://github.com/salman-chowdhury/job-shop-scheduling-feasibility-lab/tree/main/showcase">Code and design</a>
+              <a href="https://github.com/salman-chowdhury/job-shop-scheduling-feasibility-lab/blob/main/tests/test_browser_parity.py">Parity test</a>
+              <a href="https://github.com/salman-chowdhury/job-shop-scheduling-feasibility-lab/blob/main/docs/reviewer-guide.md">Python lab results</a>
+            </div>
+          </div>
+        </article>
+        <article class="project" data-category="ai software">
+          <div class="project-body">
+            <span class="tag">Retrieval and evaluation</span>
+            <h3>Can we promise Friday?</h3>
+            <p>Change the policy date and see which source supports a reply. A dispatch rule cannot guarantee arrival, so the shop holds that reply for a person.</p>
+            <p class="measure">Run nine checks in the browser. This small prototype uses fictional rules, three preset questions and prewritten drafts. No model or API key is needed.</p>
+            <div class="stack">JavaScript / BM25 / Hugging Face Spaces</div>
+            <div class="project-links">
+              <a href="https://huggingface.co/spaces/salman-chowdhury/policy-check">Try Policy Check</a>
+              <a href="https://huggingface.co/spaces/salman-chowdhury/policy-check/blob/main/index.html">Source and tests</a>
+            </div>
+          </div>
+        </article>
         <article class="project" data-category="data software">
           <div class="project-body">
             <span class="tag">Reporting automation</span>
@@ -124,21 +153,6 @@
           </div>
         </article>
 
-        <article class="project" data-category="software data">
-          <div class="project-body">
-            <span class="tag">Operational engineering</span>
-            <h3>Job-Shop Scheduling Lab</h3>
-            <p>Four dispatching policies, feasible machine timelines, downtime replanning and processing-time simulation.</p>
-            <p class="measure">21 tests pass locally. Compare makespan, tardiness and on-time delivery; the best policy depends on the objective. Independent fixed-machine prototype, separate from FloorSync.</p>
-            <div class="stack">Python / Streamlit / Pydantic / pytest / mypy</div>
-            <div class="project-links">
-              <a href="https://github.com/salman-chowdhury/job-shop-scheduling-feasibility-lab">Source</a>
-              <a href="https://github.com/salman-chowdhury/job-shop-scheduling-feasibility-lab/blob/main/tests/test_scheduler.py">Constraint tests</a>
-              <a href="https://github.com/salman-chowdhury/job-shop-scheduling-feasibility-lab/blob/main/docs/reviewer-guide.md">Results</a>
-            </div>
-          </div>
-        </article>
-
         <article class="project" data-category="data ai">
           <div class="project-body">
             <span class="tag">Statistical modelling</span>
@@ -173,7 +187,7 @@
     <section id="about" class="about" aria-labelledby="about-title">
       <p class="eyebrow">About</p>
       <h2 id="about-title">Engineering background. Current software practice.</h2>
-      <p>I am completing a Master of Information Technology at UQ, with an earlier Master of Engineering (Research) from Deakin and experience in engineering, research and university teaching. I am returning to technology through recent practical project work. I welcome graduate and junior roles in software development, testing, data and automation, or technical application support. These repositories demonstrate project experience, not recent commercial software tenure.</p>
+      <p>I hold a Master of Information Technology from UQ and a Master of Engineering (Research) from Deakin. My experience in engineering, research and university teaching shapes how I design software and explain results. I welcome graduate and junior roles in software development, testing, data and automation, or technical application support. The work here comes from personal projects and prototypes.</p>
     </section>
   </main>
 

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which orders will be late? | Workshop planner</title>
+  <meta name="description" content="Try a print shop scheduling prototype. Change the printer delay, compare two queues and check each order against its pickup time.">
+  <meta name="theme-color" content="#080712">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="planner.css">
+  <script type="module" src="board.js"></script>
+</head>
+<body class="solo">
+  <a class="jump" href="#planner">Skip to planner</a>
+  <header class="review-bar">
+    <b>SC &nbsp; / &nbsp; Operations lab</b>
+    <a href="https://github.com/salman-chowdhury/job-shop-scheduling-feasibility-lab">Source on GitHub ↗</a>
+  </header>
+  <main class="workshop" id="planner">
+    <header class="work-title">
+      <div>
+        <p class="work-kicker">Workshop planner · Fictional print shop</p>
+        <h1>Which orders will be late?</h1>
+        <p>Five orders are waiting at 8 am. The printer is down. Change the delay and see if a different queue protects more pickups.</p>
+      </div>
+      <a class="work-link" href="#method">How it works ↓</a>
+    </header>
+    <div class="work-layout">
+      <section class="work-panel choose" aria-labelledby="compare-title">
+        <h2 id="compare-title">Compare pickup times</h2>
+        <div data-tools hidden>
+          <div class="work-line"><label for="delay">Printer delay</label><output for="delay" id="minutes">60 min</output></div>
+          <input id="delay" type="range" min="0" max="90" step="1" value="60">
+          <div class="quick" role="group" aria-label="Set printer delay in minutes">
+            <button type="button" data-delay="0" aria-pressed="false">None</button>
+            <button type="button" data-delay="30" aria-pressed="false">30 min</button>
+            <button type="button" data-delay="60" aria-pressed="true">60 min</button>
+            <button type="button" data-delay="90" aria-pressed="false">90 min</button>
+          </div>
+          <label for="rule">Try a different order</label>
+          <select id="rule">
+            <option value="edd">Earliest pickup first</option>
+            <option value="spt">Shortest step first</option>
+            <option value="priority">Highest priority first</option>
+          </select>
+        </div>
+        <div class="comparison" role="status" aria-atomic="true">
+          <div><span>Booking order</span><strong id="original">2 of 5</strong> on time</div>
+          <div><span id="strategy">Earliest pickup</span><strong id="alternative">5 of 5</strong> on time</div>
+          <p id="decision">Start with menus. All five orders could be ready by pickup.</p>
+        </div>
+        <p class="work-note" id="work-fallback">Example with a 60-minute delay. Open the interactive version with JavaScript enabled to compare more queues.</p>
+        <button type="button" class="reset" id="reset" hidden>Reset example ↺</button>
+      </section>
+      <section class="work-panel result" aria-labelledby="queue-title">
+        <div class="work-line"><h2 id="queue-title">Proposed queue</h2><span id="return-time">Printer back at 09:00</span></div>
+        <div id="chart" hidden></div>
+        <p class="work-note" id="chart-hint" hidden>Each letter identifies an order below. Stripes show the printer delay.</p>
+        <table>
+          <caption>Pickup check · Times in order of printing</caption>
+          <thead><tr><th scope="col">Order</th><th scope="col">Pickup</th><th scope="col">Original</th><th scope="col">Proposed</th></tr></thead>
+          <tbody id="orders">
+            <tr><th scope="row">B · Menus</th><td>10:30</td><td>10:50</td><td>09:45</td></tr>
+            <tr><th scope="row">D · Flyers</th><td>11:20</td><td>12:00</td><td>10:05</td></tr>
+            <tr><th scope="row">E · Labels</th><td>11:50</td><td>12:20</td><td>10:25</td></tr>
+            <tr><th scope="row">C · Posters</th><td>12:00</td><td>11:50</td><td>11:20</td></tr>
+            <tr><th scope="row">A · Banners</th><td>12:45</td><td>10:35</td><td>12:20</td></tr>
+          </tbody>
+        </table>
+        <p class="work-note" id="tradeoff">Banners finish later but still have 25 minutes to spare.</p>
+        <div class="work-actions" hidden>
+          <button type="button" id="download">Download both plans ↓</button>
+          <span>CSV · 30 steps</span>
+        </div>
+      </section>
+    </div>
+    <details id="method">
+      <summary>See the inputs and scheduling rules</summary>
+      <p>All jobs are ready at 08:00. A to E is booking order. Each job needs one printer, one trimmer and one packing bench, in that sequence. Each station handles one job at a time. A step must finish before the next one starts.</p>
+      <table>
+        <caption>Fictional job cards · Duration in minutes</caption>
+        <thead><tr><th scope="col">Order</th><th scope="col">Print</th><th scope="col">Trim</th><th scope="col">Pack</th><th scope="col">Priority</th></tr></thead>
+        <tbody id="job-cards">
+          <tr><th scope="row">A · Banners</th><td>65</td><td>20</td><td>10</td><td>1</td></tr>
+          <tr><th scope="row">B · Menus</th><td>25</td><td>10</td><td>10</td><td>4</td></tr>
+          <tr><th scope="row">C · Posters</th><td>45</td><td>20</td><td>15</td><td>2</td></tr>
+          <tr><th scope="row">D · Flyers</th><td>15</td><td>20</td><td>5</td><td>5</td></tr>
+          <tr><th scope="row">E · Labels</th><td>20</td><td>10</td><td>15</td><td>3</td></tr>
+        </tbody>
+      </table>
+      <p>At each decision, schedule the next step that can start soonest. Break ties by the selected rule. Higher priority numbers go first under the priority rule. Count a job as on time if packing finishes by pickup. Both plans use exactly the same delay.</p>
+      <p>This prototype compares workable options. It cannot guarantee the best plan. Staff, setup, materials, breaks and delivery travel are outside the example. Check actual capacity before promising a pickup.</p>
+    </details>
+    <div class="review-end">
+      <h2>Check the result</h2>
+      <p>The browser runs a small JavaScript scheduler. A separate test compares every start and finish with the original Python lab across 91 delays and four rules.</p>
+      <a href="https://github.com/salman-chowdhury/job-shop-scheduling-feasibility-lab/tree/main/showcase">Read the code and reproduce the checks ↗</a>
+    </div>
+  </main>
+</body>
+</html>
