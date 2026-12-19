@@ -1,0 +1,12 @@
+docket_no,date,job_no,cost_code,crew_or_plant,hours,notes
+DKT-1041,2026-12-07,JW-204,CC-110 Earthworks,EX-14 (14t Excavator),8.5,Bulk trenching chainage 120-165
+DKT-1042,2026-12-08,JW-204,CC-110 Earthworks,EX-14 (14t Excavator),9.0,Bedding prep & spoil haul
+DKT-1042,2026-12-08,JW-204,CC-110 Earthworks,EX-14 (14t Excavator),9.0,Bedding prep & spoil haul (re-sent export)
+DKT-1043,2026-12-09,JW-204,CC-205 Drainage,Crew A (3 operators),10.0,600mm RCP pipe lay & jointing
+DKT-1045,2026-12-11,JW-204,,Crew A (3 operators),8.0,Pit lid install — cost code left blank
+DKT-1046,2026-12-11,JW-204,CC-205 Drainage,EX-14 (14t Excavator),7.5,Backfill & compaction stage 2
+@expected,2026-12-07,JW-204,,EX-14 (14t Excavator),,Supplied weekday roster
+@expected,2026-12-08,JW-204,,EX-14 (14t Excavator),,Supplied weekday roster
+@expected,2026-12-09,JW-204,,EX-14 (14t Excavator),,Supplied weekday roster
+@expected,2026-12-10,JW-204,,EX-14 (14t Excavator),,Supplied weekday roster
+@expected,2026-12-11,JW-204,,EX-14 (14t Excavator),,Supplied weekday roster

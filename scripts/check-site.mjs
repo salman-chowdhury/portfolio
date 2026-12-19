@@ -44,3 +44,8 @@ if (!html.includes('href="workshop/"') || !workshop.includes('src="board.js"') |
     !workshop.includes('href="planner.css"') || !html.includes('/spaces/salman-chowdhury/policy-check')) {
   throw new Error("Check the demo entry points.");
 }
+
+if (!html.includes('href="dockets/web/"')) throw new Error("Missing weekly docket checker link.");
+for (const name of ["app.js", "checker.js", "xlsx.js", "docket.css", "JW-204.csv", "index.html"]) {
+  await access(path.resolve("dockets/web", name));
+}

@@ -1,0 +1,5 @@
+docket_no,date,job_no,cost_code,crew_or_plant,hours,notes
+J-1,2026-12-07,Demo,A,Excavator,5,First version
+J-1,2026-12-07,Demo,A,Excavator,7,Possible correction
+J-2,2026-12-08,Demo,A,Crew,3.25,"Check, then sign"
+J-3,2026-12-10,Demo,A,Crew,,No hours supplied
