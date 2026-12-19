@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080710">
+  <title>Weekly docket checker | Civil reporting demo</title>
+  <meta name="description" content="Check one week of civil job dockets in your browser. Trace repeated and incomplete entries, compare a supplied roster and download a checked Excel report.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="docket.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body class="standalone">
+  <main class="dc" id="main-content" tabindex="-1" data-guide="dockets">
+    <header class="dc-head">
+      <div>
+        <p class="dc-eyebrow">Civil works <span> / </span> Weekly reporting</p>
+        <h1>Weekly docket checker</h1>
+        <p>See which hours count, check flagged entries and take the report into Excel.</p>
+      </div>
+      <a class="dc-link" id="template" href="JW-204.csv" download>Sample CSV <span aria-hidden="true">↓</span></a>
+    </header>
+    <noscript><p>The fictional week has 35 included hours, 8 held and 9 repeated. Turn on JavaScript to inspect each entry or check a CSV.</p></noscript>
+    <div id="dc-app" hidden>
+      <div class="dc-controls">
+        <button id="load" type="button">Load sample week</button>
+        <button id="choose" type="button">Choose a CSV</button>
+        <input hidden type="file" id="csv" accept=".csv,text/csv" aria-label="Choose one CSV">
+        <span class="dc-privacy">Files stay in this browser.</span>
+        <a class="dc-link" href="#csv-format">CSV format</a>
+      </div>
+      <p id="dc-error" role="alert" hidden></p>
+      <div id="dc-results" hidden>
+        <section class="dc-panel dc-summary" aria-labelledby="job">
+          <div class="dc-band">
+            <div>
+              <p class="dc-eyebrow" id="kind">Fictional sample</p>
+              <h2 id="job"></h2>
+            </div>
+            <button class="dc-primary" type="button" id="excel">Download checked XLSX <span aria-hidden="true">↓</span></button>
+          </div>
+          <div class="dc-kpis">
+            <div><span>Included</span><strong id="included"></strong></div>
+            <div><span>On hold</span><strong id="held"></strong></div>
+            <div><span>Duplicates</span><strong id="duplicates"></strong></div>
+          </div>
+          <svg id="split-bar" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="1000" height="8" fill="#393347"/>
+            <rect width="0" height="8" fill="#72ebca"/>
+            <rect width="0" height="8" fill="#ffc885"/>
+            <rect width="0" height="8" fill="#c0a3ff"/>
+          </svg>
+          <div class="dc-band dc-caption">
+            <p id="reconcile"></p>
+            <label id="switch" hidden><input type="checkbox" id="compare"> Check supplied roster</label>
+          </div>
+          <p id="roster-result"></p>
+        </section>
+        <div class="dc-grid">
+          <section aria-labelledby="flag-heading" class="dc-flags">
+            <div class="dc-band"><h2 id="flag-heading">Check these entries</h2><span id="flag-count"></span></div>
+            <p>Choose a flag to see its source.</p>
+            <div id="flags"></div>
+          </section>
+          <section class="dc-panel dc-trace" aria-labelledby="source-title" tabindex="-1" id="trace">
+            <div class="dc-band"><p class="dc-eyebrow" id="source-type"></p><span id="source-line"></span></div>
+            <h2 id="source-title"></h2>
+            <p id="reason"></p>
+            <dl id="fields"></dl>
+            <div id="related"></div>
+            <div id="review"></div>
+          </section>
+        </div>
+        <details class="dc-all" id="all">
+          <summary>Inspect all docket rows</summary>
+          <div id="records"></div>
+        </details>
+        <p class="dc-note">This report counts docket hours once per record, even for a crew. Resolve any holds with site staff before approval. For missing information, correct the original CSV and load it again.</p>
+        <div class="dc-status" role="status" id="status"></div>
+      </div>
+    </div>
+    <details id="csv-format">
+      <summary>CSV format and review rules</summary>
+      <p>Use one job for one Monday–Sunday week. Save as UTF-8 CSV with a comma separator, up to 1 MiB and 2,000 data rows. Keep these seven columns in order.</p>
+      <code>docket_no,date,job_no,cost_code,crew_or_plant,hours,notes</code>
+      <p>Every docket needs the first six values. Dates use YYYY-MM-DD. Hours must be between 0.01 and 24 with up to two decimal places. Leave optional notes blank or quote them if they contain commas.</p>
+      <p>Repeat numbers with the same job, date, cost code, crew and hours count once. Notes may differ. Conflicting versions stay held until you select one complete record. Unknown hours are reported separately.</p>
+      <p><strong>Optional roster.</strong> Add one row for each expected crew or plant on each date, using the same columns. Use <code>@expected</code> instead of a docket number and leave cost code and hours empty.</p>
+      <code>@expected,2026-12-09,JW-204,,EX-14 (14t Excavator),,Weekday roster</code>
+      <p>Only a supplied roster can show a gap. A matching job, date and crew on hold still counts as a record received. A gap never adds estimated hours. No roster means no assumptions about skipped numbers or days.</p>
+      <p>Review choices affect this report only. Reloading a file or leaving the page clears them. Download a copy before leaving.</p>
+    </details>
+  </main>
+</body>
+</html>
